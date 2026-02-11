@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The Victorian Fireplaces</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Lora', serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f8f5f0;
+      background-image: linear-gradient(to bottom, rgba(248, 245, 240, 0.9), rgba(248, 245, 240, 0.9)), url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMCAwaDQwdjQwSDB6IiBmaWxsPSJub25lIi8+PHBhdGggZD0iTTEwIDIwYzAtNS41MjMgNC40NzctMTAgMTAtMTBzMTAgNC40NzcgMTAgMTAtNC40NzcgMTAtMTAgMTAtMTAtNC40NzctMTAtMTB6IiBzdHJva2U9IiNlZGVhZTMiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0ibm9uZSIvPjwvc3ZnPg==');
+      padding-bottom: 40px;
+    }
+
+    header {
+      font-family: 'Cinzel', serif;
+      text-align: center;
+      font-size: 2.8rem;
+      color: #8b4513;
+      padding: 25px 20px;
+      background: linear-gradient(to right, #d4a76a, #8b4513);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      border-bottom: 2px solid #d4a76a;
+      margin-bottom: 30px;
+      text-shadow: 1px 1px 2px rgba(139, 69, 19, 0.1);
+      position: relative;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 3px;
+      background: linear-gradient(to right, #d4a76a, #8b4513, #d4a76a);
+      border-radius: 2px;
+    }
+
+    section {
+      max-width: 1000px;
+      margin: 0 auto 30px;
+      padding: 25px;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      border-left: 4px solid #d4a76a;
+    }
+
+    h2 {
+      font-family: 'Cinzel', serif;
+      color: #8b4513;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e9e1d5;
+      font-size: 1.8rem;
+    }
+
+    .image-section {
+      padding: 0;
+      border: none;
+      overflow: hidden;
+      max-width: 1000px;
+      margin: 0 auto 30px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+    }
+
+    .image-section img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .image-section img:hover {
+      transform: scale(1.02);
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 12px;
+      position: relative;
+      padding-left: 10px;
+    }
+
+    li::before {
+      content: "•";
+      color: #d4a76a;
+      font-weight: bold;
+      position: absolute;
+      left: -15px;
+      font-size: 1.5rem;
+    }
+
+    p {
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+    }
+
+    .drawing {
+      background-color: #f9f5ee;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px dashed #d4a76a;
+      font-family: monospace;
+      font-size: 1.1rem;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .feature-card {
+      background: #f9f5ee;
+      padding: 20px;
+      border-radius: 8px;
+      border-top: 3px solid #d4a76a;
+    }
+
+    .feature-card h3 {
+      color: #8b4513;
+      margin-bottom: 10px;
+      font-family: 'Cinzel', serif;
+    }
+
+    footer {
+      max-width: 1000px;
+      margin: 40px auto 0;
+      padding: 25px;
+      background: linear-gradient(to right, #8b4513, #a0522d);
+      border-radius: 10px;
+      color: #fff;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 5px 15px rgba(139, 69, 19, 0.2);
+    }
+
+    .footer-item {
+      display: flex;
+      align-items: center;
+      margin: 10px;
+    }
+
+    .icon {
+      font-size: 1.5rem;
+      margin-right: 15px;
+      background-color: rgba(255, 255, 255, 0.2);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .toggle-btn {
+      background-color: #d4a76a;
+      color: #fff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: 'Lora', serif;
+      transition: background-color 0.3s;
+    }
+
+    .toggle-btn:hover {
+      background-color: #b3894d;
+    }
+
+    .collapsible {
+      max-height: 1000px;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+    }
+
+    .collapsed {
+      max-height: 0;
+    }
+
+    .design-categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .design-tag {
+      background-color: #f0e6d6;
+      padding: 8px 15px;
+      border-radius: 20px;
+      color: #8b4513;
+      font-weight: 500;
+      border: 1px solid #d4a76a;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        font-size: 2.2rem;
+        padding: 20px 15px;
+      }
+
+      section {
+        margin: 0 15px 25px;
+        padding: 20px;
+      }
+
+      .image-section {
+        margin: 0 15px 25px;
+      }
+
+      .image-section img {
+        height: 250px;
+      }
+
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-item {
+        margin-bottom: 15px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        font-size: 1.8rem;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+      }
+
+      .image-section img {
+        height: 200px;
+      }
+    }
+
+    .logo {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #d4a76a, #8b4513);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      box-shadow: 0 3px 10px rgba(139, 69, 19, 0.3);
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="logo">
+  <i class="fas fa-fire"></i>
+</div>
+
+<header>The Victorian Fireplaces</header>
+
+<section class="image-section">
+  <!-- Replace image file with your generated image -->
+  <img src="https://images.unsplash.com/photo-1581235720854-2cb6e566d41f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Victorian Electric Fireplace with Blower">
+</section>
+
+<section>
+  <div class="section-header">
+    <h2>Features</h2>
+    <button class="toggle-btn" data-target="features-list">Toggle Details</button>
+  </div>
+  <div id="features-list" class="collapsible">
+    <ul>
+      <li>Realistic electric flame display with multiple color options</li>
+      <li>Built-in blower for efficient heat distribution</li>
+      <li>Classic Victorian mantel design with intricate woodwork</li>
+      <li>Smoke-free safe indoor operation with no emissions</li>
+      <li>Adjustable thermostat and timer functions</li>
+      <li>Remote control operation for convenience</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Feature Questions</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <h3><i class="fas fa-shield-alt"></i> Is it safe?</h3>
+      <p>Yes, no real flames or gas involved. Cool-to-touch surface and automatic shut-off.</p>
+    </div>
+    <div class="feature-card">
+      <h3><i class="fas fa-thermometer-half"></i> Heat adjustment?</h3>
+      <p>Yes, controlled heat settings available from gentle warmth to powerful heating.</p>
+    </div>
+    <div class="feature-card">
+      <h3><i class="fas fa-bolt"></i> Energy efficient?</h3>
+      <p>No, uses energy-efficient heating system with low power consumption.</p>
+    </div>
+    <div class="feature-card">
+      <h3><i class="fas fa-tools"></i> Maintenance?</h3>
+      <p>Minimal cleaning only. No chimney or vent cleaning required.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-header">
+    <h2>What It Is?</h2>
+    <button class="toggle-btn" data-target="what-it-is">Toggle Details</button>
+  </div>
+  <div id="what-it-is" class="collapsible">
+    <ul>
+      <li>An electric fireplace with authentic Victorian styling</li>
+      <li>Uses advanced blower-assisted heating technology</li>
+      <li>Designed for indoor comfort and timeless elegance</li>
+      <li>Operates without wood, gas, or harmful emissions</li>
+      <li>Combines historical charm with modern convenience</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Description</h2>
+  <p>
+    Our elegant Victorian electric fireplace with blower heating delivers timeless charm, modern safety, and efficient warmth. 
+    This refined interior luxury piece combines the aesthetic appeal of classic Victorian design with cutting-edge electric 
+    fireplace technology. Crafted with attention to detail, it features intricate woodwork, realistic flame effects, and 
+    whisper-quiet blower operation for optimal heat distribution throughout your space.
+  </p>
+</section>
+
+<section>
+  <h2>Design Categories</h2>
+  <div class="design-categories">
+    <span class="design-tag">Classic Victorian Mantel</span>
+    <span class="design-tag">Royal Heritage Frame</span>
+    <span class="design-tag">Antique Palace Style</span>
+    <span class="design-tag">Vintage Aristocrat Design</span>
+    <span class="design-tag">Regal Ornate Finish</span>
+    <span class="design-tag">Heritage Carved Wood</span>
+  </div>
+</section>
+
+<section>
+  <h2>Where It Is Installed</h2>
+  <p>
+    Perfect for living rooms, bedrooms, apartments, hotel suites, lounges, offices, and indoor sitting areas. 
+    Adds elegance and warmth to any interior space without the need for chimney or venting.
+  </p>
+</section>
+
+<section>
+  <div class="section-header">
+    <h2>How to Install</h2>
+    <button class="toggle-btn" data-target="installation">Toggle Details</button>
+  </div>
+  <div id="installation" class="collapsible">
+    <ul>
+      <li>Select a suitable indoor location with proper clearance</li>
+      <li>Ensure nearby electrical outlet (standard 120V)</li>
+      <li>Position or mount fireplace securely against wall</li>
+      <li>Plug in and test flame effect and blower operation</li>
+      <li>Adjust settings according to user manual</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Requirements</h2>
+  <ul>
+    <li>Standard electrical power supply (120V, 15A circuit)</li>
+    <li>Minimum 12-inch clearance from combustible materials</li>
+    <li>Dry, ventilated indoor environment</li>
+    <li>Level floor or mounting surface</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Technical Specifications</h2>
+  <div class="drawing">
+    <strong>Dimensions:</strong><br>
+    Minimum Height: 16 inches<br>
+    Minimum Length: 36 inches<br>
+    Minimum Depth: 7 inches<br><br>
+    <strong>Electrical:</strong><br>
+    Voltage: 120V AC<br>
+    Power Consumption: 1500W Max<br>
+    Cord Length: 6 feet
+  </div>
+</section>
+
+<section>
+  <h2>Why It Is Safer for Pets and Children</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <h3><i class="fas fa-fire"></i> No Real Flames</h3>
+      <p>LED flame effect provides visual appeal without fire hazard.</p>
+    </div>
+    <div class="feature-card">
+      <h3><i class="fas fa-hand-paper"></i> Cool Surface</h3>
+      <p>Exterior remains cool to the touch during operation.</p>
+    </div>
+    <div class="feature-card">
+      <h3><i class="fas fa-wind"></i> No Emissions</h3>
+      <p>Operates without smoke, fumes, or harmful gases.</p>
+    </div>
+    <div class="feature-card">
+      <h3><i class="fas fa-power-off"></i> Auto Shut-off</h3>
+      <p>Automatic safety shut-off with tip-over protection.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-item">
+    <span class="icon"><i class="fas fa-envelope"></i></span>
+    <div>
+      <strong>Email:</strong><br>
+      diectorhtevictorianltd@
+    </div>
+  </div>
+  <div class="footer-item">
+    <span class="icon"><i class="fas fa-phone"></i></span>
+    <div>
+      <strong>Phone:</strong><br>
+      (+92) 334-207-3755
+    </div>
+  </div>
+  <div class="footer-item">
+    <span class="icon"><i class="fas fa-map-marker-alt"></i></span>
+    <div>
+      <strong>Address:</strong><br>
+      Victorian Fireplace Ltd, London
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Collapsible section functionality
+    const toggleButtons = document.querySelectorAll('.toggle-btn');
+    
+    toggleButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const targetId = this.getAttribute('data-target');
+        const targetSection = document.getElementById(targetId);
+        
+        if (targetSection.classList.contains('collapsed')) {
+          targetSection.classList.remove('collapsed');
+          this.textContent = 'Hide Details';
+        } else {
+          targetSection.classList.add('collapsed');
+          this.textContent = 'Show Details';
+        }
+      });
+    });
+    
+    // Initialize all collapsible sections as expanded
+    document.querySelectorAll('.collapsible').forEach(section => {
+      section.classList.add('collapsed');
+      // Find corresponding button and update text
+      const targetId = section.id;
+      const button = document.querySelector(`[data-target="${targetId}"]`);
+      if (button) {
+        button.textContent = 'Show Details';
+      }
+    });
+    
+    // Image hover effect enhancement
+    const fireplaceImage = document.querySelector('.image-section img');
+    if (fireplaceImage) {
+      fireplaceImage.addEventListener('mouseenter', function() {
+        this.style.transform = 'scale(1.03)';
+      });
+      
+      fireplaceImage.addEventListener('mouseleave', function() {
+        this.style.transform = 'scale(1)';
+      });
+    }
+    
+    // Add current year to footer if needed
+    const currentYear = new Date().getFullYear();
+    const footer = document.querySelector('footer');
+    const yearElement = document.createElement('div');
+    yearElement.className = 'footer-item';
+    yearElement.innerHTML = `<span class="icon"><i class="far fa-copyright"></i></span>
+      <div>
+        <strong>Since:</strong><br>
+        1875 - ${currentYear}
+      </div>`;
+    footer.appendChild(yearElement);
+  });
+</script>
+</body>
+</html>
